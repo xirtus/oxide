@@ -18,4 +18,7 @@
 #[cfg(feature = "mst")]
 pub use oxide_mst as mst;
 #[cfg(feature = "mst")]
-pub use oxide_mst::{MstError, MstRegistry};
+pub use oxide_mst::{
+    GlobalSaveManager, MstClient, MstError, MstRegistry, MstServer, MstWorld, MstWorldConfig,
+    MstWorldSaveEnvelope,
+};
