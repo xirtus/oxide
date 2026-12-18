@@ -1,0 +1,22 @@
+[package]
+name = "oxide-mst"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Pure-Rust schema-first Hyper Multiplayer Survival Template (MST Pro) simulation, replication, and persistence engine on bevy_ecs 0.20.1 (MPL-2.0)"
+keywords = ["survival", "multiplayer", "ecs", "crafting", "building"]
+categories = ["game-development", "simulation"]
+
+[dependencies]
+bevy_ecs = { workspace = true }
+bevy_math = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+sha2 = { workspace = true }
+
+[lints]
+workspace = true

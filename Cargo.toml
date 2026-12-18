@@ -1,0 +1,48 @@
+[workspace]
+resolver = "2"
+members = [
+    ".",
+    "crates/oxide-mst",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MPL-2.0"
+repository = "https://github.com/xirtus/oxide"
+homepage = "https://github.com/xirtus/oxide"
+
+[workspace.dependencies]
+bevy_ecs = { version = "0.20.1", default-features = false, features = ["std"] }
+bevy_math = { version = "0.20.1", default-features = false, features = ["std", "alloc", "serialize"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+sha2 = "0.10"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+
+[package]
+name = "oxide"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Oxide — Pure-Rust modular gameplay, combat, and Hyper Multiplayer Survival Template (MST) simulation framework (MPL-2.0)"
+keywords = ["gamedev", "ecs", "survival", "multiplayer", "bevy_ecs"]
+categories = ["game-development", "simulation"]
+
+[features]
+default = ["mst"]
+mst = ["dep:oxide-mst"]
+
+[dependencies]
+oxide-mst = { path = "crates/oxide-mst", optional = true }
+
+[lints]
+workspace = true
